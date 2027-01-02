@@ -275,6 +275,30 @@ package's changelog against the actual call sites, upgrade, then verify with
 `scripts/generate-thumbnails.js` and `scripts/prepare-hero-images.js` — all
 build-time only, never shipped to the browser.
 
+### Reviewing a Dependabot PR
+
+Every Dependabot PR gets this review before it is merged. PRs have no build check
+in CI, so this is the only one.
+
+1. **Read the PR and the alerts** - the diff, the release notes, open Dependabot
+   alerts and any open `security` issue. Note which findings the PR fixes and which
+   it leaves behind
+2. **Build `main` and the PR separately** - in scratch copies outside the repo, run
+   `npm ci` and `npm run build` in each
+3. **Compare the two `_site/` outputs** - ignore the `asset-version` timestamp (the
+   `<meta>` tag and every `?v=`), which changes on each build. Explain any other
+   difference
+4. **Run `npm audit` on the PR copy** - if findings remain, try plain `npm audit fix`
+   there, then rebuild and compare again. Never use `--force`: it can downgrade Eleventy
+5. **Check Node requirements** - compare new packages' `engines` with the minimum in
+   `package.json` and the Node version CI runs
+6. **If `sharp` changed** - `npm run build` does not exercise it. Run the image scripts
+   in the scratch copy, or say they were not tested
+7. **Report and recommend** - merge, merge with a follow-up, or hold. Merge only after
+   the user approves, since merging to `main` deploys the live site
+
+After merging, confirm the deploy succeeded and the live site loads.
+
 ---
 
 ## Content Management
