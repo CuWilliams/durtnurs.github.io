@@ -215,7 +215,7 @@ Client-side gatekeeping (casual security by design):
 ## Local Development
 
 ### Prerequisites
-- Node.js 20.9+ (enforced by `engines` in `package.json`; required by `sharp` 0.35)
+- Node.js 20.19+ (enforced by `engines` in `package.json`; required by `htmlparser2` 11, via Eleventy 3.2)
 - npm
 
 CI runs Node 24 (`build-deploy.yml`, `board-sync.yml`, `security-audit.yml`).
